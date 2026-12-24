@@ -1,4 +1,4 @@
-# hypr-ik-arm
+# cursor-physics
 
 Three cursor effects for Hyprland using Quickshell. Each one is a single QML file.
 
@@ -9,8 +9,8 @@ Three cursor effects for Hyprland using Quickshell. Each one is a single QML fil
 Needs Hyprland and [Quickshell](https://quickshell.org).
 
 ```bash
-git clone https://github.com/NadavHanan/hypr-ik-arm.git
-cd hypr-ik-arm
+git clone https://github.com/NadavHanan/cursor-physics.git
+cd cursor-physics
 qs -p fabrik.qml
 ```
 
