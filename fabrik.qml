@@ -18,6 +18,7 @@ ShellRoot {
 
     // Cursor position in Hyprland's global layout coordinates
     property point cursor: Qt.point(0, 0)
+    property point latest: Qt.point(0, 0) // newest answer, used from the next frame on
 
     // Each request needs a fresh connection: connect -> write -> read -> close
     Socket {
@@ -28,17 +29,20 @@ ShellRoot {
             splitMarker: ""
             onRead: data => {
                 const [x, y] = data.split(",").map(Number)
-                root.cursor = Qt.point(x, y)
+                root.latest = Qt.point(x, y)
                 ipc.connected = false
             }
         }
     }
 
-    Timer {
-        interval: 16 // ~60 Hz
+    // Exactly one step per drawn frame. A separate timer, or stepping whenever an
+    // answer arrives, now and then squeezes two steps into one frame: a visible jump.
+    FrameAnimation {
         running: true
-        repeat: true
-        onTriggered: if (!ipc.connected) ipc.connected = true
+        onTriggered: {
+            root.cursor = root.latest
+            if (!ipc.connected) ipc.connected = true // ask for the next position
+        }
     }
 
     // --- FABRIK ---
