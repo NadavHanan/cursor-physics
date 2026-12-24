@@ -1,10 +1,8 @@
 # hypr-ik-arm
 
-Three cursor effects for Hyprland. Each one is a single QML file.
+Three cursor effects for Hyprland using Quickshell. Each one is a single QML file.
 
 [![An arm follows the cursor, a dot swings past it, and a soft body squashes against the bottom of the screen.](demo.webp)](demo.mp4)
-
-[Watch the 3-second demo at 60 fps](demo.mp4) · Arm, dot, soft body
 
 ## Usage
 
